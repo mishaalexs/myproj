@@ -1,27 +1,23 @@
 from openai import OpenAI
 
-# Перенаправляем клиент OpenAI на локальный адрес Ollama
 client = OpenAI(
     base_url="http://localhost:11434/v1",
-    api_key="ollama"  # Ключ не нужен, но параметр обязателен для SDK
+    api_key="ollama"
 )
 
 response = client.chat.completions.create(
-    model="qwen2.5:7b",  # Укажите то имя модели, которую скачали в Ollama
+    model="qwen2.5:7b",  # Попробуй 3b для скорости или оставь qwen2.5:7b
     messages=[
         {
             "role": "system",
-            "content": "Ты лаконичный и точный ассистент-разработчик."
+            "content": "Ты русскоязычный ассистент-разработчик. Отвечай исключительно на русском языке, без использования других языков."
         },
         {
             "role": "user",
-            "content": "Привет! Объясни в двух предложениях, что такое LLM API."
+            "content": "Объясни в двух предложениях, что такое LLM API."
         }
     ],
-    temperature=0.7
+    temperature=0.3  # Чем ниже температура, тем точнее модель держится инструкции
 )
 
-print("=" * 40)
-print("Ответ локальной нейросети:")
 print(response.choices[0].message.content)
-print("=" * 40)
